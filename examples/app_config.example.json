@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0.0",
+  "workspace": {
+    "root_dir": ".",
+    "bundle_root": "examples/mock_bundle",
+    "runtime_root": "runtime",
+    "state_root": "state",
+    "entry_scripts": {
+      "full_run": "run_zhihu_collect_linux.sh"
+    }
+  },
+  "profiles": [
+    {
+      "profile_id": "zhihu_demo_account",
+      "name": "Demo account run",
+      "enabled": true,
+      "account_ids": [
+        "demo_zhihu_account"
+      ],
+      "pipeline": {
+        "preset": "single_account",
+        "source_platform": "zhihu",
+        "enable_comment_collection": true,
+        "enable_transcript": false,
+        "enable_writer_dataset": false,
+        "keyword_target": {
+          "keywords": [],
+          "min_like_count": 50,
+          "min_comment_count": 10,
+          "min_collect_count": 20,
+          "min_share_count": 0,
+          "min_answers_per_question": 2
+        }
+      },
+      "execution": {
+        "allow_parallel_runs": false,
+        "stop_timeout_sec": 30,
+        "lookback_days": 7,
+        "max_notes_per_keyword": 20,
+        "env_overrides": {},
+        "extra_args": [],
+        "retry_enabled": false,
+        "max_retries": 0,
+        "retry_delay_sec": 20
+      }
+    },
+    {
+      "profile_id": "zhihu_keyword_research",
+      "name": "Keyword research demo",
+      "enabled": true,
+      "account_ids": [],
+      "pipeline": {
+        "preset": "keyword_threshold",
+        "source_platform": "zhihu",
+        "enable_comment_collection": true,
+        "enable_transcript": false,
+        "enable_writer_dataset": false,
+        "keyword_target": {
+          "keywords": [
+            "AI tools",
+            "creator workflow",
+            "productivity"
+          ],
+          "min_like_count": 50,
+          "min_comment_count": 10,
+          "min_collect_count": 20,
+          "min_share_count": 0,
+          "min_answers_per_question": 2
+        }
+      },
+      "execution": {
+        "allow_parallel_runs": false,
+        "stop_timeout_sec": 30,
+        "lookback_days": 7,
+        "max_notes_per_keyword": 20,
+        "env_overrides": {},
+        "extra_args": [],
+        "retry_enabled": false,
+        "max_retries": 0,
+        "retry_delay_sec": 20
+      }
+    },
+    {
+      "profile_id": "zhihu_question_answer_demo",
+      "name": "Question-answer demo",
+      "enabled": true,
+      "account_ids": [],
+      "pipeline": {
+        "preset": "question_answer",
+        "source_platform": "zhihu",
+        "enable_comment_collection": true,
+        "enable_transcript": false,
+        "enable_writer_dataset": false,
+        "keyword_target": {
+          "keywords": [
+            "AI tools",
+            "creator workflow",
+            "productivity"
+          ],
+          "min_like_count": 50,
+          "min_comment_count": 10,
+          "min_collect_count": 20,
+          "min_share_count": 0,
+          "min_answers_per_question": 2
+        }
+      },
+      "execution": {
+        "allow_parallel_runs": false,
+        "stop_timeout_sec": 30,
+        "lookback_days": 7,
+        "max_notes_per_keyword": 20,
+        "env_overrides": {},
+        "extra_args": [],
+        "retry_enabled": false,
+        "max_retries": 0,
+        "retry_delay_sec": 20
+      }
+    }
+  ]
+}

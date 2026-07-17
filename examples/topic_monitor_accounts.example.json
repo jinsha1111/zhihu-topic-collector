@@ -1,0 +1,16 @@
+{
+  "accounts": [
+    {
+      "account_id": "demo_zhihu_account",
+      "platform": "zhihu",
+      "display_name": "Demo Zhihu Account",
+      "enabled": true,
+      "keywords": [
+        "AI tools",
+        "creator workflow",
+        "productivity"
+      ],
+      "notes": "Replace this example with your own local-only account and cookie configuration."
+    }
+  ]
+}
